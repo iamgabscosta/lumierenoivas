@@ -478,6 +478,10 @@ h1, h2, h3 {
     object-fit: cover;
 }
 
+.home-video > p:not(.home-banner-texto) + a .home-banner {
+    margin-top: 96px;
+}
+
 .whatsapp-flutuante {
     position: fixed;
     right: 24px;
@@ -515,7 +519,7 @@ h1, h2, h3 {
 }
 
 .home-banner-texto + a .home-banner {
-    margin-top: 96px;
+    margin-top: 48px;
 }
 
 .home-banner-texto {
@@ -837,7 +841,7 @@ h1, h2, h3 {
     }
 
     .home-banner-texto + a .home-banner {
-        margin-top: 96px;
+        margin-top: 28px;
     }
 
     .footer {
