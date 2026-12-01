@@ -41,6 +41,10 @@
     object-fit: cover;
 }
 
+.catalogo-debutantes-picture {
+    display: block;
+}
+
 .catalogo-debutantes > p {
     width: min(100% - 80px, 700px);
     margin: 0 auto;
@@ -52,7 +56,7 @@
     text-wrap: balance;
 }
 
-.catalogo-debutantes-banner + p {
+.catalogo-debutantes-picture + p {
     margin-top: 48px;
 }
 
@@ -140,5 +144,12 @@
     .catalogo-cta {
         flex: 1;
         padding-inline: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .catalogo-debutantes-picture {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
     }
 }

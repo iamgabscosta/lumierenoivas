@@ -1,8 +1,51 @@
 const conteudoPrincipal = document.querySelector('#conteudoPrincipal');
 const linksDeSecao = [...document.querySelectorAll('[data-section]')];
 const logoNavbar = document.querySelector('.navbar-logo img');
+const botaoMenuMobile = document.querySelector('#botaoMenuMobile');
+const menuMobile = document.querySelector('#menuMobile');
+const fecharMenuMobile = document.querySelector('#fecharMenuMobile');
+const botaoSacola = document.querySelector('#abrirSacola');
 const logoLumiere = 'assets/logo/logo.png';
 const logoVizzore = 'assets/logo/VizzoreLogo.png';
+
+function alternarMenuMobile(aberto) {
+    botaoMenuMobile.setAttribute('aria-expanded', String(aberto));
+    botaoMenuMobile.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    menuMobile.hidden = !aberto;
+    document.documentElement.classList.toggle('menu-mobile-aberto', aberto);
+}
+
+botaoMenuMobile.addEventListener('click', () => {
+    alternarMenuMobile(botaoMenuMobile.getAttribute('aria-expanded') !== 'true');
+});
+
+fecharMenuMobile.addEventListener('click', () => alternarMenuMobile(false));
+
+botaoSacola.addEventListener('click', () => alternarMenuMobile(false));
+
+menuMobile.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => alternarMenuMobile(false));
+});
+
+menuMobile.addEventListener('click', (event) => {
+    if (event.target === menuMobile) alternarMenuMobile(false);
+});
+
+document.addEventListener('click', (event) => {
+    if (
+        botaoMenuMobile.getAttribute('aria-expanded') === 'true'
+        && !event.target.closest('.navbar')
+    ) {
+        alternarMenuMobile(false);
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && botaoMenuMobile.getAttribute('aria-expanded') === 'true') {
+        alternarMenuMobile(false);
+        botaoMenuMobile.focus();
+    }
+});
 
 function atualizarLogoNavbar(ehTernos) {
     if (!logoNavbar) return;

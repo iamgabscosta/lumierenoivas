@@ -31,6 +31,10 @@ html.tema-ternos .catalogo-breadcrumb {
     object-fit: cover;
 }
 
+.catalogo-ternos-picture {
+    display: block;
+}
+
 html.tema-ternos .catalogo-ternos > p {
     width: min(100% - 80px, 700px);
     margin: 0 auto;
@@ -91,7 +95,7 @@ html.tema-ternos .catalogo-whatsapp:active {
     color: #ffffff;
 }
 
-html.tema-ternos .catalogo-ternos-banner + p {
+html.tema-ternos .catalogo-ternos-picture + p {
     margin-top: 48px;
 }
 
@@ -248,6 +252,13 @@ html.tema-ternos .catalogo-cta-secundario {
 
     html.tema-ternos .catalogo-ternos-grade {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .catalogo-ternos-picture {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
     }
 }
 

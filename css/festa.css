@@ -46,6 +46,10 @@
     object-fit: cover;
 }
 
+.catalogo-festa-picture {
+    display: block;
+}
+
 .catalogo-festa > p {
     width: min(100% - 80px, 700px);
     margin: 0 auto;
@@ -57,7 +61,7 @@
     text-wrap: balance;
 }
 
-.catalogo-festa-banner + p {
+.catalogo-festa-picture + p {
     margin-top: 48px;
 }
 
@@ -125,4 +129,11 @@
     .catalogo-festa { margin-bottom: 48px; }
     .catalogo-festa-cabecalho { margin-bottom: 0; }
     .catalogo-cta { flex: 1; padding-inline: 12px; }
+}
+
+@media (max-width: 768px) {
+    .catalogo-festa-picture {
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+    }
 }

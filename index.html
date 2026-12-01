@@ -7,11 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/index.css?v=20261028-4">
-    <link rel="stylesheet" href="css/debutantes.css">
+    <link rel="stylesheet" href="css/index.css?v=20261201-16">
+    <link rel="stylesheet" href="css/debutantes.css?v=20261201-2">
     <link rel="stylesheet" href="css/noivas.css">
-    <link rel="stylesheet" href="css/ternos.css">
-    <link rel="stylesheet" href="css/festa.css">
+    <link rel="stylesheet" href="css/ternos.css?v=20261201-2">
+    <link rel="stylesheet" href="css/festa.css?v=20261201-2">
     <link rel="stylesheet" href="css/contact.css">
     <link rel="stylesheet" href="css/politicaprivacidade.css">
     <link rel="stylesheet" href="css/termosdeuso.css">
@@ -22,35 +22,53 @@
 </head>
 <body id="inicio">
     <nav class="navbar">
+        <button
+            class="navbar-menu-toggle"
+            id="botaoMenuMobile"
+            type="button"
+            aria-label="Abrir menu"
+            aria-controls="menuMobile"
+            aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
         <div class="navbar-logo">
             <a href="index.html" aria-label="Voltar para a página inicial">
                 <img src="assets/logo/logo.png" alt="Logo Lumière Noivas">
             </a>
         </div>
-        <div class="navbar-links">
-            <a href="index.html">Home</a>
-            <a href="#noivas" data-section="sections/noivas.html">Noivas</a>
-            <a href="#festa" data-section="sections/festa.html">Festa</a>
-            <a href="#debutantes" data-section="sections/debutantes.html">Debutantes</a>
-            <a href="#ternos" data-section="sections/ternos.html">Ternos</a>
-        </div>
-        <div class="navbar-acoes">
-            <form class="barrapesquisa" id="formBusca" role="search">
-                <label class="visually-hidden" for="campoBusca">Pesquisar categoria do menu</label>
-                <input type="search" id="campoBusca" class="campopesquisa" placeholder="O que você procura?" autocomplete="off">
-                <button type="submit" class="botaopesquisa" aria-label="Pesquisar">
-                    <img src="assets/icons/search.png" alt="">
+        <div class="navbar-mobile-menu" id="menuMobile" hidden>
+            <div class="navbar-mobile-menu-cabecalho">
+                <button class="navbar-menu-close" id="fecharMenuMobile" type="button" aria-label="Fechar menu">
+                    <span aria-hidden="true">×</span>
                 </button>
-            </form>
-            <div class="icone-perfil">
-                <a href="#minhaconta" data-section="sections/minhaconta.html">
-                    <img src="assets/icons/user.png" alt="Minha Conta" class="icone-minhaconta"/>
-                </a>
             </div>
-            <div class="icone-compras">
-                <button class="botao-sacola" id="abrirSacola" type="button" aria-label="Abrir sacola de compras" aria-controls="painelSacola" aria-expanded="false">
-                    <img src="assets/icons/bag.png" alt="" class="icone-bag">
-                </button>
+            <div class="navbar-links">
+                <a href="index.html">Home</a>
+                <a href="#noivas" data-section="sections/noivas.html">Noivas</a>
+                <a href="#festa" data-section="sections/festa.html">Festa</a>
+                <a href="#debutantes" data-section="sections/debutantes.html">Debutantes</a>
+                <a href="#ternos" data-section="sections/ternos.html">Ternos</a>
+            </div>
+            <div class="navbar-acoes">
+                <form class="barrapesquisa" id="formBusca" role="search">
+                    <label class="visually-hidden" for="campoBusca">Pesquisar categoria do menu</label>
+                    <input type="search" id="campoBusca" class="campopesquisa" placeholder="O que você procura?" autocomplete="off">
+                    <button type="submit" class="botaopesquisa" aria-label="Pesquisar">
+                        <img src="assets/icons/search.png" alt="">
+                    </button>
+                </form>
+                <div class="icone-perfil">
+                    <a href="#minhaconta" data-section="sections/minhaconta.html">
+                        <img src="assets/icons/user.png" alt="Minha Conta" class="icone-minhaconta"/>
+                    </a>
+                </div>
+                <div class="icone-compras">
+                    <button class="botao-sacola" id="abrirSacola" type="button" aria-label="Abrir sacola de compras" aria-controls="painelSacola" aria-expanded="false">
+                        <img src="assets/icons/bag.png" alt="" class="icone-bag">
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
@@ -68,16 +86,25 @@
                 <img class="home-banner" src="assets/noivas/BannersNoiva_1.jpg.jpeg" alt="Banner de vestidos para noivas Lumière Noivas">
             </a>
             <p class="home-banner-texto"><span class="destaque-frase">Cada história de amor merece um vestido inesquecível.</span> <br><br> Descubra modelos que unem elegância, delicadeza e sofisticação, pensados para realçar sua beleza e tornar o seu grande dia ainda mais especial. Encontre o vestido perfeito para viver esse momento único com toda a emoção que ele merece.</p>
-            <a href="#festa" data-section="sections/festa.html" aria-label="Ver coleção de madrinhas">
-                <img class="home-banner" src="assets/festa/BannersFesta_1.jpg" alt="Banner de vestidos para madrinhas Lumière Noivas">
+            <a class="home-banner-link-mobile" href="#festa" data-section="sections/festa.html" aria-label="Ver coleção de madrinhas">
+                <picture class="home-banner-picture">
+                    <source media="(max-width: 768px)" srcset="assets/mobile/festa/BannersFestaMobile_1.jpg">
+                    <img class="home-banner" src="assets/festa/BannersFesta_1.jpg" alt="Banner de vestidos para madrinhas Lumière Noivas">
+                </picture>
             </a>
             <p class="home-banner-texto"><span class="destaque-frase">Elegância que acompanha momentos inesquecíveis.</span> <br><br> Ser madrinha é viver de perto um dos momentos mais especiais da vida de alguém. Para celebrar essa ocasião com todo o encanto que ela merece, a Lumière reúne opções de vestidos que combinam elegância, delicadeza e sofisticação. Encontre o modelo perfeito para expressar sua beleza e fazer parte desse dia inesquecível.</p>
-            <a href="#debutantes" data-section="sections/debutantes.html" aria-label="Ver coleção de debutantes">
-                <img class="home-banner" src="assets/debutantes/BannersDebutantes_1.jpg" alt="Banner de vestidos para debutantes Lumière Noivas">
+            <a class="home-banner-link-mobile" href="#debutantes" data-section="sections/debutantes.html" aria-label="Ver coleção de debutantes">
+                <picture class="home-banner-picture">
+                    <source media="(max-width: 768px)" srcset="assets/mobile/debutantes/BannersDebutantesMobile_1.jpg">
+                    <img class="home-banner" src="assets/debutantes/BannersDebutantes_1.jpg" alt="Banner de vestidos para debutantes Lumière Noivas">
+                </picture>
             </a>
             <p class="home-banner-texto"><span class="destaque-frase">Uma nova fase merece uma celebração extraordinária.</span> <br><br> Encontre vestidos deslumbrantes que combinam charme, personalidade e glamour para transformar seus 15 anos em um momento mágico. Escolha o modelo que combina com você e prepare-se para ser o destaque de uma noite inesquecível.</p>
-            <a href="#ternos" data-section="sections/ternos.html" aria-label="Ver coleção de noivos">
-                <img class="home-banner" src="assets/ternos/BannersTernos_1.jpg" alt="Banner de trajes para noivos Lumière Noivas">
+            <a class="home-banner-link-mobile" href="#ternos" data-section="sections/ternos.html" aria-label="Ver coleção de noivos">
+                <picture class="home-banner-picture">
+                    <source media="(max-width: 768px)" srcset="assets/mobile/ternos/BannersTernosMobile_1.jpg">
+                    <img class="home-banner" src="assets/ternos/BannersTernos_1.jpg" alt="Banner de trajes para noivos Lumière Noivas">
+                </picture>
             </a>
             <p class="home-banner-texto"><span class="destaque-frase frase-noivo">O noivo também merece ser protagonista de um momento tão especial.</span> <br><br> Descubra trajes que combinam sofisticação, caimento impecável e estilo para valorizar sua personalidade no grande dia. Do clássico ao contemporâneo, encontre a combinação ideal para celebrar o amor com confiança e elegância.</p>
         </section>
@@ -175,7 +202,7 @@
     </aside>
     <a class="visually-hidden" id="linkCheckout" href="#checkout" data-section="sections/checkout.html">Ir para checkout</a>
     <script src="js/minhaconta.js"></script>
-    <script src="js/loadSections.js"></script>
+    <script src="js/loadSections.js?v=20261201-3"></script>
     <script src="js/search.js"></script>
     <script src="js/carrinho.js"></script>
 </body>

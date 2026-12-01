@@ -46,6 +46,24 @@ body {
     box-shadow: 0 2px 4px 0 rgba(0,0,0,.2);
 }
 
+.navbar-menu-toggle {
+    display: none;
+}
+
+.navbar-mobile-menu,
+.navbar-mobile-menu[hidden] {
+    display: contents;
+}
+
+.navbar-mobile-only,
+.navbar-menu-close {
+    display: none;
+}
+
+.navbar-mobile-menu-cabecalho {
+    display: none;
+}
+
 #conteudoPrincipal {
     width: 100%;
     outline: none;
@@ -283,7 +301,7 @@ h1, h2, h3 {
 }
 
 .navbar-logo img {
-    height: 52px;
+    height: 70px;
     transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
@@ -478,6 +496,10 @@ h1, h2, h3 {
     object-fit: cover;
 }
 
+.home-banner-picture {
+    display: block;
+}
+
 .home-video > p:not(.home-banner-texto) + a .home-banner {
     margin-top: 96px;
 }
@@ -598,13 +620,13 @@ h1, h2, h3 {
 .footer-marca img {
     display: block;
     width: auto;
-    height: 52px;
+    height: 70px;
 }
 
 .footer-logo-vizzore {
     display: block;
-    width: 52px !important;
-    height: 52px !important;
+    width: 70px !important;
+    height: 70px !important;
     object-fit: contain;
 }
 
@@ -727,6 +749,11 @@ h1, h2, h3 {
     .navbar { row-gap: 14px; }
     .navbar-links { padding-top: 4px; }
     .footer { padding: 24px 20px 0; }
+    .footer-marca img { height: 70px; }
+    .footer-logo-vizzore {
+        width: 70px !important;
+        height: 70px !important;
+    }
     .footer-conteudo {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         row-gap: 28px;
@@ -916,6 +943,245 @@ h1, h2, h3 {
 
     .footer-reservados {
         display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        column-gap: 0;
+        row-gap: 0;
+        padding: 14px 20px;
+    }
+
+    .navbar-logo img {
+        height: 70px;
+    }
+
+    .navbar-menu-toggle {
+        display: flex;
+        grid-column: 1;
+        grid-row: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--graphite);
+        cursor: pointer;
+    }
+
+    .navbar-menu-toggle span {
+        display: block;
+        width: 23px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+    }
+
+    .navbar-menu-toggle:focus-visible {
+        outline: 2px solid var(--champagne-dark);
+        outline-offset: 2px;
+    }
+
+    .navbar-logo {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+    }
+
+    html.menu-mobile-aberto .navbar {
+        z-index: 1200;
+    }
+
+    .navbar-mobile-menu,
+    .navbar-mobile-menu[hidden] {
+        position: absolute;
+        inset: 0;
+        z-index: 1201;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        overflow-y: auto;
+        height: 100vh;
+        height: 100dvh;
+        padding: 0 28px 88px;
+        background: var(--paper);
+        box-shadow: none;
+    }
+
+    .navbar-mobile-menu:not([hidden]) {
+        display: flex;
+    }
+
+    .navbar-mobile-menu-cabecalho {
+        display: flex;
+        flex: 0 0 84px;
+        align-items: center;
+        justify-content: flex-end;
+        margin: 0 -28px 20px;
+        padding: 0 24px;
+        background: var(--ivory);
+    }
+
+    .navbar-menu-close {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        place-items: center;
+        border: 0;
+        background: transparent;
+        color: var(--graphite);
+        cursor: pointer;
+    }
+
+    .navbar-menu-close span {
+        font-family: Arial, sans-serif;
+        font-size: 2.5rem;
+        font-weight: 300;
+        line-height: 1;
+    }
+
+    .navbar-menu-close:focus-visible {
+        outline: 2px solid var(--champagne-dark);
+        outline-offset: 1px;
+    }
+
+    .navbar-links {
+        display: flex;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+    }
+
+    .navbar-links a {
+        padding: 16px 4px;
+        border-bottom: 1px solid rgba(41, 40, 36, 0.08);
+        font-size: 1rem;
+        letter-spacing: 0.08em;
+        text-align: left;
+    }
+
+    .navbar-links a::after {
+        display: none;
+    }
+
+    .barrapesquisa {
+        display: none;
+    }
+
+    .navbar-acoes .icone-perfil {
+        display: flex;
+    }
+
+    .navbar-acoes .icone-minhaconta,
+    .navbar-acoes .icone-bag {
+        display: block;
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+    }
+
+    .navbar-acoes .icone-minhaconta {
+        position: relative;
+        top: 4px;
+    }
+
+    .navbar-acoes .icone-perfil,
+    .navbar-acoes .icone-compras {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+    }
+
+    .navbar-acoes .icone-perfil a,
+    .navbar-acoes .botao-sacola {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+    }
+
+    .navbar-acoes .icone-perfil a:hover img,
+    .navbar-acoes .botao-sacola:hover img {
+        transform: none;
+    }
+
+    .navbar-acoes {
+        position: absolute;
+        right: 28px;
+        bottom: 24px;
+        left: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+        margin-top: 0;
+    }
+
+    .barrapesquisa {
+        width: min(100%, 320px);
+    }
+
+    html.menu-mobile-aberto {
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 768px) {
+    .home-banner-texto + a .home-banner {
+        margin-top: 96px;
+    }
+
+    .home-banner-link-mobile {
+        display: block;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+    }
+
+    .home-banner-link-mobile picture,
+    .home-banner-link-mobile .home-banner {
+        width: 100%;
+    }
+
+    .home-banner-link-mobile .home-banner {
+        max-width: none;
+    }
+
+    html.tema-ternos .navbar-mobile-menu {
+        background: #000000;
+    }
+
+    html.tema-ternos .navbar-mobile-menu-cabecalho {
+        background: #111111;
+    }
+
+    html.tema-ternos .navbar-links a {
+        border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+}
+
+@media (max-width: 520px) {
+    #conteudoPrincipal > .catalogo-noivas,
+    #conteudoPrincipal > .catalogo-festa,
+    #conteudoPrincipal > .catalogo-debutantes,
+    #conteudoPrincipal > .catalogo-ternos {
+        margin-top: -24px;
+    }
+
+    #conteudoPrincipal .catalogo-noivas-cabecalho,
+    #conteudoPrincipal .catalogo-festa-cabecalho,
+    #conteudoPrincipal .catalogo-debutantes-cabecalho,
+    #conteudoPrincipal .catalogo-ternos-cabecalho {
+        margin-bottom: 12px;
     }
 }
 
