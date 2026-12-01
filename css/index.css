@@ -959,6 +959,14 @@ h1, h2, h3 {
 
 @media (max-width: 768px) {
     .navbar {
+        position: static;
+    }
+
+    #conteudoPrincipal {
+        padding-top: 48px;
+    }
+
+    .navbar {
         grid-template-columns: 44px minmax(0, 1fr) 44px;
         column-gap: 0;
         row-gap: 0;
