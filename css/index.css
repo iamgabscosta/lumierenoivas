@@ -545,7 +545,7 @@ h1, h2, h3 {
     opacity: 0;
     pointer-events: none;
     transform: translate(4px, -50%);
-    animation: whatsapp-balao-periodico 20s infinite;
+    animation: whatsapp-balao-periodico 60s infinite;
 }
 
 .whatsapp-balao::after {
@@ -561,12 +561,12 @@ h1, h2, h3 {
 
 @keyframes whatsapp-balao-periodico {
     0%,
-    30% {
+    16.66% {
         opacity: 1;
         transform: translate(0, -50%);
     }
 
-    35%,
+    17%,
     100% {
         opacity: 0;
         transform: translate(4px, -50%);
