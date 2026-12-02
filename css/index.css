@@ -1156,6 +1156,10 @@ h1, h2, h3 {
 }
 
 @media (max-width: 768px) {
+    .home-video {
+        margin-top: -48px;
+    }
+
     .home-banner-texto + a .home-banner {
         margin-top: 96px;
     }
