@@ -260,6 +260,14 @@ html.tema-ternos .catalogo-cta-secundario {
         width: 100vw;
         margin-left: calc(50% - 50vw);
     }
+
+    html.tema-ternos .catalogo-ternos > p {
+        font-size: 18px;
+    }
+
+    html.tema-ternos .catalogo-ternos > p .destaque-frase {
+        font-size: 1.65em;
+    }
 }
 
 html.tema-ternos,

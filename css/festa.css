@@ -136,4 +136,12 @@
         width: 100vw;
         margin-left: calc(50% - 50vw);
     }
+
+    .catalogo-festa > p {
+        font-size: 18px;
+    }
+
+    .catalogo-festa > p .destaque-frase {
+        font-size: 1.65em;
+    }
 }

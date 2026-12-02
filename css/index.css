@@ -854,7 +854,7 @@ h1, h2, h3 {
 
     .home-video > p:not(.home-banner-texto) {
         width: calc(100% - 32px);
-        font-size: 21px;
+        font-size: 18px;
         line-height: 1.4;
     }
 
@@ -1160,6 +1160,10 @@ h1, h2, h3 {
         margin-top: -48px;
     }
 
+    .home-video > p:not(.home-banner-texto) {
+        font-size: 18px;
+    }
+
     .home-video-title {
         margin-top: 96px;
     }
@@ -1209,6 +1213,21 @@ h1, h2, h3 {
     #conteudoPrincipal .catalogo-debutantes-cabecalho,
     #conteudoPrincipal .catalogo-ternos-cabecalho {
         margin-bottom: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    #conteudoPrincipal p,
+    #conteudoPrincipal li,
+    #conteudoPrincipal label,
+    .footer-coluna a,
+    .footer-base,
+    #painelSacola p {
+        font-size: 18px !important;
+    }
+
+    #conteudoPrincipal p .destaque-frase {
+        font-size: 1.65em !important;
     }
 }
 
