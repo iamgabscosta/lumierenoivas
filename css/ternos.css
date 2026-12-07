@@ -289,6 +289,11 @@ html.tema-ternos .navbar {
     box-shadow: 0 2px 10px rgba(255, 255, 255, 0.35);
 }
 
+html.tema-ternos .barrapesquisa {
+    background: #000000;
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
 html.tema-ternos .navbar a,
 html.tema-ternos .navbar button,
 html.tema-ternos .navbar input,
