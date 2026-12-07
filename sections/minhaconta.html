@@ -1,5 +1,26 @@
 <section class="minha-conta" aria-labelledby="tituloMinhaConta">
     <h1 id="tituloMinhaConta">Minha Conta</h1>
+    <section class="sessao-ativa-conta" id="sessaoAtivaConta" aria-labelledby="tituloSessaoAtiva" hidden>
+        <h2 id="tituloSessaoAtiva">Minha conta</h2>
+        <p id="boasVindasConta"></p>
+        <form class="form-conta" id="formPerfil" action="#" method="post">
+            <div>
+                <label for="nomePerfil">Nome completo</label>
+                <input id="nomePerfil" name="nome" type="text" autocomplete="name" maxlength="150" required>
+            </div>
+            <div>
+                <label for="emailPerfil">E-mail</label>
+                <input id="emailPerfil" name="email" type="email" autocomplete="email" readonly>
+            </div>
+            <div>
+                <label for="telefonePerfil">Telefone</label>
+                <input id="telefonePerfil" name="telefone" type="tel" autocomplete="tel" required>
+            </div>
+            <button type="submit">Salvar dados</button>
+            <button class="link-conta" id="botaoSairConta" type="button">Sair da conta</button>
+            <p class="mensagem-conta" id="mensagemPerfil" role="status"></p>
+        </form>
+    </section>
     <div class="contas-colunas">
         <section class="cartao-conta" aria-labelledby="tituloLogin">
             <h2 id="tituloLogin">Entrar</h2>
@@ -53,11 +74,11 @@
         </section>
     </div>
     <dialog class="dialog-recuperar-senha" id="dialogRecuperarSenha" aria-labelledby="tituloRecuperarSenha">
+        <div class="cabecalho-dialogo">
+            <h2 id="tituloRecuperarSenha">Recuperar senha</h2>
+            <button class="fechar-dialogo" id="fecharRecuperarSenha" type="button" aria-label="Fechar">×</button>
+        </div>
         <form class="form-recuperar-senha" id="formRecuperarSenha">
-            <div class="cabecalho-dialogo">
-                <h2 id="tituloRecuperarSenha">Recuperar senha</h2>
-                <button class="fechar-dialogo" id="fecharRecuperarSenha" type="button" aria-label="Fechar">×</button>
-            </div>
             <p>Informe seu e-mail para receber as instruções de recuperação.</p>
             <label for="emailRecuperacao">E-mail</label>
             <input id="emailRecuperacao" name="email" type="email" autocomplete="email" required>

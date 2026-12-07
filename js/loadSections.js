@@ -133,6 +133,7 @@ async function carregarSecao(link, atualizarHistorico = true) {
         `;
         requestAnimationFrame(() => conteudoPrincipal.classList.add('section-visible'));
         configurarCamposIndicacao();
+        window.configurarContato?.();
         window.configurarMinhaConta?.();
 
         linksDeSecao.forEach((item) => item.removeAttribute('aria-current'));

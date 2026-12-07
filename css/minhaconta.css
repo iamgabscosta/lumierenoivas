@@ -18,6 +18,39 @@
     align-items: start;
 }
 
+.contas-colunas[hidden],
+.pagina-redefinir-senha .form-conta[hidden] {
+    display: none;
+}
+
+.sessao-ativa-conta {
+    margin-bottom: 40px;
+    padding: clamp(20px, 4vw, 36px);
+    border: 1px solid var(--line);
+    background: var(--ivory);
+}
+
+.sessao-ativa-conta h2 {
+    font-size: clamp(2rem, 3vw, 2.65rem);
+}
+
+.pagina-redefinir-senha {
+    width: 100%;
+}
+
+.pagina-redefinir-senha > .minha-conta {
+    max-width: 720px;
+}
+
+.pagina-redefinir-senha > .minha-conta > p {
+    color: var(--muted);
+}
+
+.pagina-redefinir-senha a {
+    color: var(--graphite);
+    text-underline-offset: 3px;
+}
+
 .cartao-conta + .cartao-conta {
     padding-left: 48px;
     border-left: 1px solid #dadada;
@@ -128,93 +161,184 @@
     position: fixed;
     top: 50%;
     left: 50%;
-    width: min(440px, calc(100% - 40px));
-    max-height: calc(100dvh - 40px);
+    width: min(440px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
     margin: 0;
     padding: 0;
-    border: 0;
-    border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--paper);
+    color: var(--graphite);
+    box-shadow: 0 18px 48px rgba(41, 40, 36, 0.2);
     transform: translate(-50%, -50%);
 }
 
 .dialog-recuperar-senha::backdrop {
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(41, 40, 36, 0.48);
+    backdrop-filter: blur(2px);
 }
 
 .form-recuperar-senha {
     display: grid;
-    gap: 14px;
-    padding: 24px;
+    gap: 16px;
+    padding: 12px 24px 24px;
 }
 
 .cabecalho-dialogo {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
+    padding: 24px 24px 0;
 }
 
 .cabecalho-dialogo h2 {
-    font-size: 1.5rem;
+    font-size: clamp(1.4rem, 5vw, 1.75rem);
+    line-height: 1.2;
 }
 
 .fechar-dialogo {
+    flex: 0 0 36px;
     width: 34px;
-    height: 34px;
+    height: 36px;
+    padding: 0;
     border: 0;
     background: transparent;
+    color: var(--graphite);
     font-size: 28px;
     line-height: 1;
     cursor: pointer;
 }
 
+.fechar-dialogo:hover,
+.fechar-dialogo:focus-visible {
+    color: var(--champagne-dark);
+}
+
+.fechar-dialogo:focus-visible,
+.acoes-dialogo button:focus-visible {
+    outline: 2px solid var(--champagne-dark);
+    outline-offset: 3px;
+}
+
 .form-recuperar-senha > p {
-    color: #5f5f5f;
-    font-size: 15px;
+    color: var(--muted);
+    font-size: 0.9375rem;
     line-height: 1.5;
 }
 
 .form-recuperar-senha > label {
-    font-size: 15px;
+    color: var(--graphite);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .form-recuperar-senha input {
     width: 100%;
-    min-height: 42px;
+    min-height: 46px;
     padding: 10px 12px;
-    border: 1px solid #929292;
-    border-radius: 8px;
-    background: #f3f3f3;
-    font-size: 16px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--paper);
+    color: var(--graphite);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .form-recuperar-senha input:focus {
-    border-color: #DFA907;
-    outline: 2px solid rgba(223, 169, 7, 0.2);
-    outline-offset: 1px;
+    border-color: var(--champagne-dark);
+    outline: none;
+    box-shadow: 0 2px 0 rgba(169, 130, 67, 0.15);
 }
 
 .acoes-dialogo {
     display: flex;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 12px;
+    padding-top: 4px;
 }
 
 .acoes-dialogo button {
-    width: 150px;
-    min-height: auto;
-    padding: 5px;
-    border: 1px solid #929292;
+    min-width: 132px;
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
     border-radius: 0;
-    background: #ffffff;
-    color: #000000;
-    font-size: 15px;
-    font-weight: 400;
+    background: transparent;
+    color: var(--graphite);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
-.acoes-dialogo .botao-secundario {
-    background: #ffffff;
+.acoes-dialogo button[type="submit"] {
+    border-color: var(--graphite);
+    background: var(--graphite);
+    color: var(--paper);
+}
+
+.acoes-dialogo button[type="submit"]:hover {
+    border-color: var(--champagne-dark);
+    background: var(--champagne-dark);
+    color: var(--paper);
+}
+
+.acoes-dialogo .botao-secundario:hover {
+    border-color: var(--graphite);
+    background: var(--ivory);
+}
+
+@media (max-width: 360px) {
+    .cabecalho-dialogo {
+        padding: 20px 20px 0;
+    }
+
+    .form-recuperar-senha {
+        padding: 12px 20px 20px;
+    }
+
+    .acoes-dialogo {
+        flex-direction: column-reverse;
+    }
+
+    .acoes-dialogo button {
+        width: 100%;
+    }
+}
+
+@media (max-height: 480px) {
+    .cabecalho-dialogo {
+        padding-top: 12px;
+    }
+
+    .form-recuperar-senha {
+        gap: 8px;
+        padding-top: 8px;
+        padding-bottom: 12px;
+    }
+
+    .form-recuperar-senha > p {
+        font-size: 0.875rem;
+    }
+
+    .form-recuperar-senha input {
+        min-height: 40px;
+    }
+
+    .form-recuperar-senha .mensagem-conta {
+        min-height: 0;
+    }
+
+    .acoes-dialogo button {
+        min-height: 36px;
+    }
 }
 
 @media (max-width: 720px) {
