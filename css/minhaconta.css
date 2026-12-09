@@ -19,7 +19,7 @@
 }
 
 .contas-colunas[hidden],
-.pagina-redefinir-senha .form-conta[hidden] {
+.form-recuperar-senha[hidden] {
     display: none;
 }
 
@@ -32,23 +32,6 @@
 
 .sessao-ativa-conta h2 {
     font-size: clamp(2rem, 3vw, 2.65rem);
-}
-
-.pagina-redefinir-senha {
-    width: 100%;
-}
-
-.pagina-redefinir-senha > .minha-conta {
-    max-width: 720px;
-}
-
-.pagina-redefinir-senha > .minha-conta > p {
-    color: var(--muted);
-}
-
-.pagina-redefinir-senha a {
-    color: var(--graphite);
-    text-underline-offset: 3px;
 }
 
 .cartao-conta + .cartao-conta {

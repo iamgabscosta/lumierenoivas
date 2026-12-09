@@ -1,0 +1,24 @@
+<section class="minha-conta" aria-labelledby="tituloRedefinirSenha">
+    <dialog class="dialog-recuperar-senha" id="dialogRedefinirSenha" aria-labelledby="tituloRedefinirSenha">
+        <div class="cabecalho-dialogo">
+            <h2 id="tituloRedefinirSenha">Redefinir senha</h2>
+            <button class="fechar-dialogo" id="fecharDialogRedefinirSenha" type="button" aria-label="Fechar">×</button>
+        </div>
+        <form class="form-recuperar-senha" id="formRedefinirSenha">
+            <p>Crie uma nova senha com pelo menos 8 caracteres.</p>
+            <label for="novaSenha">Nova senha</label>
+            <input id="novaSenha" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+            <label for="confirmarNovaSenha">Confirme a nova senha</label>
+            <input id="confirmarNovaSenha" name="confirmarSenha" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+            <p class="mensagem-conta" id="mensagemRedefinirSenha" role="status" aria-live="polite"></p>
+            <div class="acoes-dialogo">
+                <button class="botao-secundario" id="cancelarRedefinicao" type="button">Cancelar</button>
+                <button type="submit">Salvar nova senha</button>
+            </div>
+        </form>
+        <div class="form-recuperar-senha" id="redefinicaoConcluida" hidden>
+            <p class="mensagem-conta" id="mensagemConclusaoRedefinicao" role="status" aria-live="polite"></p>
+            <a class="link-conta" href="#minhaconta">Voltar para entrar na conta</a>
+        </div>
+    </dialog>
+</section>

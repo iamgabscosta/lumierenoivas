@@ -135,6 +135,7 @@ async function carregarSecao(link, atualizarHistorico = true) {
         configurarCamposIndicacao();
         window.configurarContato?.();
         window.configurarMinhaConta?.();
+        window.configurarRedefinicaoSenha?.();
 
         linksDeSecao.forEach((item) => item.removeAttribute('aria-current'));
         link.setAttribute('aria-current', 'page');
@@ -164,9 +165,11 @@ linksDeSecao.forEach((link) => {
 });
 
 function carregarPeloHash() {
-    const link = linksDeSecao.find((item) => item.hash === window.location.hash);
+    const hashSecao = window.location.hash.split('?')[0];
+    const link = linksDeSecao.find((item) => item.hash === hashSecao);
     if (link) carregarSecao(link, false);
 }
 
 window.addEventListener('popstate', carregarPeloHash);
+window.addEventListener('hashchange', carregarPeloHash);
 carregarPeloHash();

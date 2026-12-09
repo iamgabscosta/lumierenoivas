@@ -24,7 +24,7 @@ function api_send_password_reset_email(string $recipient, string $token): void
         throw new RuntimeException('A URL pública do site não foi configurada.');
     }
 
-    $resetUrl = $baseUrl . '/redefinir-senha.html?token=' . rawurlencode($token);
+    $resetUrl = $baseUrl . '/index.html#redefinir-senha?token=' . rawurlencode($token);
     $mailer = new PHPMailer(true);
 
     try {

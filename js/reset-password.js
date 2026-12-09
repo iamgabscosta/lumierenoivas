@@ -1,45 +1,78 @@
-const formRedefinirSenha = document.querySelector('#formRedefinirSenha');
-const mensagemRedefinirSenha = document.querySelector('#mensagemRedefinirSenha');
-const tokenRedefinicao = new URLSearchParams(window.location.search).get('token') || '';
+function configurarRedefinicaoSenha() {
+    const dialogRedefinirSenha = document.querySelector('#dialogRedefinirSenha');
+    const formRedefinirSenha = document.querySelector('#formRedefinirSenha');
+    if (!dialogRedefinirSenha || !formRedefinirSenha) return;
 
-if (!/^[a-f0-9]{64}$/i.test(tokenRedefinicao)) {
-    formRedefinirSenha.hidden = true;
-    mensagemRedefinirSenha.textContent = 'Este link está inválido ou expirou. Solicite uma nova redefinição.';
-} else {
+    const mensagemRedefinirSenha = document.querySelector('#mensagemRedefinirSenha');
+    const camposSenha = [
+        formRedefinirSenha.querySelector('#novaSenha'),
+        formRedefinirSenha.querySelector('#confirmarNovaSenha')
+    ];
+    const botaoEnviar = formRedefinirSenha.querySelector('button[type="submit"]');
+    const queryHash = window.location.hash.split('?')[1] || '';
+    const token = new URLSearchParams(queryHash).get('token') || '';
+    const tokenValido = /^[a-f0-9]{64}$/i.test(token);
+
+    function voltarParaConta() {
+        window.location.hash = '#minhaconta';
+    }
+
+    document.querySelector('#fecharDialogRedefinirSenha')
+        .addEventListener('click', voltarParaConta);
+    document.querySelector('#cancelarRedefinicao')
+        .addEventListener('click', voltarParaConta);
+    dialogRedefinirSenha.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        voltarParaConta();
+    });
+
+    if (!tokenValido) {
+        mensagemRedefinirSenha.textContent =
+            'Este link está inválido ou expirou. Solicite uma nova redefinição.';
+        camposSenha.forEach((campo) => { campo.disabled = true; });
+        botaoEnviar.disabled = true;
+    }
+
+    if (!dialogRedefinirSenha.open) dialogRedefinirSenha.showModal();
+    if (tokenValido) camposSenha[0].focus();
+
     formRedefinirSenha.addEventListener('submit', async (event) => {
         event.preventDefault();
-        if (!formRedefinirSenha.reportValidity()) return;
+        if (!tokenValido || !formRedefinirSenha.reportValidity()) return;
 
-        const senha = formRedefinirSenha.querySelector('#novaSenha').value;
-        const confirmarSenha = formRedefinirSenha.querySelector('#confirmarNovaSenha').value;
+        const senha = camposSenha[0].value;
+        const confirmarSenha = camposSenha[1].value;
         if (senha !== confirmarSenha) {
             mensagemRedefinirSenha.textContent = 'As senhas não conferem.';
             return;
         }
 
-        const botao = formRedefinirSenha.querySelector('button[type="submit"]');
-        botao.disabled = true;
+        botaoEnviar.disabled = true;
         mensagemRedefinirSenha.textContent = 'Atualizando sua senha...';
 
         try {
             const resposta = await window.lumiereApi.enviar('auth/reset-password.php', {
-                token: tokenRedefinicao,
+                token,
                 password: senha,
                 confirmation: confirmarSenha
             });
             formRedefinirSenha.hidden = true;
             document.querySelector('#redefinicaoConcluida').hidden = false;
-            document.querySelector('#linkVoltarLogin').hidden = true;
-            mensagemRedefinirSenha.textContent = resposta.message;
+            document.querySelector('#mensagemConclusaoRedefinicao').textContent =
+                resposta.message || 'Senha atualizada. Entre com sua nova senha.';
             window.lumiereApi.limparToken();
-            const url = new URL(window.location.href);
-            url.searchParams.delete('token');
-            window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+            window.history.replaceState(
+                null,
+                '',
+                `${window.location.pathname}#redefinir-senha`
+            );
         } catch (erro) {
             mensagemRedefinirSenha.textContent = erro.message
                 || 'Não foi possível redefinir a senha. Solicite um novo link.';
         } finally {
-            botao.disabled = false;
+            botaoEnviar.disabled = false;
         }
     });
 }
+
+window.configurarRedefinicaoSenha = configurarRedefinicaoSenha;
